@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hokage Birthday Protocol</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #terminal {
+            width: 100%;
+            max-width: 800px;
+            white-space: pre-wrap;
+            margin-bottom: 10px;
+        }
+
+        .yellow { color: #f1c40f; }
+        .cyan { color: #00e5ff; }
+        .pink { color: #ff00ff; }
+        .red { color: #ff3e3e; }
+        .green { color: #2ecc71; }
+
+        #rain-container {
+            width: 100%;
+            max-width: 800px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .reveal-box {
+            border: 3px double #00e5ff;
+            padding: 30px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            background: rgba(0, 229, 255, 0.05);
+            max-width: 90%;
+        }
+
+        #startBtn {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 50px;
+            box-shadow: 0 0 20px #0f0;
+        }
+    </style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<div id="rain-container"></div>
+<div id="reveal" class="reveal-box"></div>
+<button id="startBtn">INITIALIZE BIRTHDAY.EXE</button>
+
+<script>
+    const terminal = document.getElementById('terminal');
+    const rainContainer = document.getElementById('rain-container');
+    const reveal = document.getElementById('reveal');
+    const startBtn = document.getElementById('startBtn');
+
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function typePrint(text, color = "", delay = 40) {
+        const div = document.createElement('div');
+        if (color) div.className = color;
+        terminal.appendChild(div);
+        for (let char of text) {
+            div.textContent += char;
+            await sleep(delay);
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    }
+
+    async function animeLoading() {
+        const frames = ["(◣_◢)", "( •_•)", "( •_•)>⌐■-■", "(⌐■_■)"];
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = "yellow";
+        terminal.appendChild(loadingDiv);
+        
+        for (let i = 0; i < 3; i++) {
+            for (let f of frames) {
+                loadingDiv.textContent = `Scanning Soul Energy: ${f} `;
+                await sleep(300);
+            }
+        }
+        loadingDiv.innerHTML = "Scanning Complete! <span class='green'>✅</span><br>";
+    }
+
+    async function cosmicMotivationRain() {
+        const elements = ["⚡", "🔥", "⚛️", "🧠", "🌌", "🧬", "👊", "🍥", "⚔️", "👑"];
+        const quotes = ["NEVER GIVE UP!", "BELIEVE IT!", "SHINZO WO SASAGEYO!", "TATAKAE!", "LIMIT BREAK!", "MATRIX GENIUS!", "FUTURE DATA SCIENTIST", "STARDUST SOUL"];
+        
+        for (let i = 0; i < 60; i++) {
+            const col = Array.from({length: 4}, () => elements[Math.floor(Math.random() * elements.length)]).join(" ");
+            const text = quotes[Math.floor(Math.random() * quotes.length)];
+            const div = document.createElement('div');
+            div.style.marginBottom = "5px";
+            div.innerHTML = `<span class="yellow">${col}</span> &nbsp; <span class="cyan">${text}</span> &nbsp; <span class="yellow">${col}</span>`;
+            rainContainer.appendChild(div);
+            window.scrollTo(0, document.body.scrollHeight);
+            await sleep(70);
+        }
+    }
+
+    async function bigReveal() {
+        terminal.innerHTML = "";
+        rainContainer.innerHTML = "";
+        reveal.style.display = 'block';
+        
+        const content = `
+            <h2 class="red">=======================================</h2>
+            <h1 class="yellow">🔥 HAPPY BIRTHDAY, MY BROTHER! 🔥</h1>
+            <h2 class="red">=======================================</h2>
+            <p style="font-size: 1.2rem;">Tu koi normal configuration of atoms nahi hai...<br>
+            App ek <b class="cyan">'SUPER HUMAN'</b> hai! 🧬✨</p>
+            <p>Physics ke laws app pe apply nahi hote,<br>
+            kyunki app ki WILLPOWER ke aage Entropy bhi haar maan jaye.</p>
+            <p class="pink" style="font-style: italic;">"Koshish karne walon ki kabhi haar nahi hoti!" ⚔️</p>
+            <h3 class="cyan">🍥 BELIEVE IT! | 🔭 DISCOVER IT! | 🧠 CRACK IT!</h3>
+        `;
+        reveal.innerHTML = content;
+        window.scrollTo(0, 0);
+    }
+
+    startBtn.addEventListener('click', async () => {
+        startBtn.style.display = 'none';
+        
+        await typePrint(">>> ACCESSING THE ARCHITECT'S SERVER...", "cyan", 50);
+        await sleep(500);
+        await typePrint(">>> SUBJECT: A VERY SPECIAL HUMAN BEING.", "cyan", 50);
+        await sleep(500);
+        
+        await typePrint("\n[!] DETECTING POTENTIAL HOKAGE LEVEL ENERGY...", "yellow", 40);
+        await animeLoading();
+        
+        await typePrint("\n--- ANALYZING MOTIVATIONAL FREQUENCY ---", "pink", 40);
+        await sleep(500);
+        
+        // Is baar function name sahi hai!
+        await cosmicMotivationRain();
+        
+        await sleep(1000);
+        await bigReveal();
+        
+        // Final Masti
+        const finalNote = document.createElement('div');
+        finalNote.style.marginTop = "20px";
+        finalNote.style.textAlign = "center";
+        document.body.appendChild(finalNote);
+        
+        const masti = [
+            "Checking for Party-Vibe Error...",
+            "Error 404: Cake Not Found in Code! 🎂",
+            "Solution: Ab asli wala cake khilo jaldi! 🏃💨",
+            "HAPPY BIRTHDAY! AB JAAKE MAZE KARO! 🚀"
+        ];
+
+        for (let m of masti) {
+            const p = document.createElement('p');
+            p.className = "cyan";
+            p.textContent = m;
+            finalNote.appendChild(p);
+            await sleep(1000);
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    });
+</script>
+
+</body>
+</html>
